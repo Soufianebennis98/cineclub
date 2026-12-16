@@ -34,8 +34,9 @@ function get(k){try{return localStorage.getItem(k)}catch(e){return null}}
 addEventListener('message',function(e){
   var h='';try{h=new URL(e.origin).hostname}catch(x){}
   if(!/\.googleusercontent\.com$/.test(h)||!e.data||!e.data.cc)return;
-  if(e.data.hello){var t=get('cc_token');if(t&&e.source)e.source.postMessage({cc:1,saved:t},e.origin);}
-  if('token' in e.data)store('cc_token',e.data.token);
+  if(e.data.hello&&e.source){e.source.postMessage({cc:1,saved:get('cc_token')||'',data:get('cc_data')||''},e.origin);}
+  if('token' in e.data){store('cc_token',e.data.token);if(!e.data.token)store('cc_data','');}
+  if('data' in e.data)store('cc_data',e.data.data);
   if(e.data.reload)reloadApp();
 });
 document.addEventListener('visibilitychange',function(){
